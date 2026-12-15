@@ -1,9 +1,8 @@
-
 name: Java CI
 
 on:
   push:
-    branches: [principal]
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -20,8 +19,15 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Descargar JUnit Platform Console Standalone
+        run: |
+          mkdir -p lib
+          curl -L -o lib/junit-platform-console-standalone.jar "https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.4/junit-platform-console-standalone-1.11.4.jar"
+
       - name: Compilar Java
-        run: javac -d out src/Main.java
+        run: |
+          mkdir -p out
+          javac -d out src/*.java
 
       - name: Ejecutar Java
-        run: java -cp out Main
+        run: java -cp out src.Main
