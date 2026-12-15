@@ -1,0 +1,27 @@
+
+name: Java CI
+
+on:
+  push:
+    branches: [principal]
+  workflow_dispatch:
+
+jobs:
+  ejecutar-java:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Compilar Java
+        run: javac -d out src/Main.java
+
+      - name: Ejecutar Java
+        run: java -cp out Main
