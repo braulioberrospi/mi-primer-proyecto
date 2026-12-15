@@ -24,10 +24,13 @@ jobs:
           mkdir -p lib
           curl -L -o lib/junit-platform-console-standalone.jar "https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.4/junit-platform-console-standalone-1.11.4.jar"
 
-      - name: Compilar Java
+      - name: Compilar Java y pruebas JUnit
         run: |
           mkdir -p out
-          javac -d out src/*.java
+          javac -cp lib/junit-platform-console-standalone.jar -d out src/*.java
 
-      - name: Ejecutar Java
+      - name: Ejecutar pruebas con JUnit
+        run: java -jar lib/junit-platform-console-standalone.jar execute --class-path out --select-class src.CalculadoraTest
+
+      - name: Ejecutar programa Java
         run: java -cp out src.Main
