@@ -3,14 +3,12 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // Variables
         double numero1 = 20;
         double numero2 = 5;
         char operador = '+';
 
         double resultado = 0;
 
-        // Calculadora
         switch (operador) {
 
             case '+':
@@ -29,7 +27,7 @@ public class Main {
                 if (numero2 != 0) {
                     resultado = numero1 / numero2;
                 } else {
-                    System.out.println("No se puede dividir entre cero");
+                    System.out.println("Error: division por cero");
                     return;
                 }
                 break;
@@ -39,7 +37,6 @@ public class Main {
                 return;
         }
 
-        // Mostrar resultados
         System.out.println("========================");
         System.out.println("   CALCULADORA JAVA");
         System.out.println("========================");
