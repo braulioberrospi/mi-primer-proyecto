@@ -3,18 +3,53 @@ public class Main {
 
     public static void main(String[] args) {
 
-        System.out.println("==============================");
-        System.out.println("   MI PRIMER PROGRAMA JAVA");
-        System.out.println("==============================");
+        // Variables
+        double numero1 = 20;
+        double numero2 = 5;
+        char operador = '+';
 
-        String nombre = "Braulio";
-        int edad = 22;
+        double resultado = 0;
 
-        System.out.println("Hola, " + nombre);
-        System.out.println("Edad: " + edad);
-        System.out.println("Estoy aprendiendo GitHub Actions");
+        // Calculadora
+        switch (operador) {
 
-        System.out.println("==============================");
-        System.out.println("Programa ejecutado correctamente");
+            case '+':
+                resultado = numero1 + numero2;
+                break;
+
+            case '-':
+                resultado = numero1 - numero2;
+                break;
+
+            case '*':
+                resultado = numero1 * numero2;
+                break;
+
+            case '/':
+                if (numero2 != 0) {
+                    resultado = numero1 / numero2;
+                } else {
+                    System.out.println("No se puede dividir entre cero");
+                    return;
+                }
+                break;
+
+            default:
+                System.out.println("Operador no valido");
+                return;
+        }
+
+        // Mostrar resultados
+        System.out.println("========================");
+        System.out.println("   CALCULADORA JAVA");
+        System.out.println("========================");
+
+        System.out.println("Numero 1: " + numero1);
+        System.out.println("Numero 2: " + numero2);
+        System.out.println("Operacion: " + operador);
+        System.out.println("Resultado: " + resultado);
+
+        System.out.println("========================");
+        System.out.println("Calculo completado");
     }
 }
