@@ -1,0 +1,20 @@
+name: Stats
+
+on:
+  push:
+    branches: [principal]
+  workflow_dispatch:
+
+jobs:
+  mostrar-estadisticas:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Mi primer mensaje
+        run: echo "Hola Braulio, mi primera automatizacion"
+
+      - name: Mostrar fecha
+        run: date
+
+      - name: Mostrar sistema operativo
+        run: uname -a
