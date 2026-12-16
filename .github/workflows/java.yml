@@ -34,3 +34,9 @@ jobs:
 
       - name: Ejecutar programa Java
         run: java -cp out src.Main
+      
+      - name: Construir imagen Docker de la calculadora
+        run: docker build -t calculadora-java .
+
+      - name: Ejecutar contenedor Docker
+        run: docker run --rm calculadora-java
